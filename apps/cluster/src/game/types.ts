@@ -6,6 +6,11 @@ export type RawSymbol = { name: SymbolName; multiplier?: number; scatter?: boole
 export type BetMode = keyof typeof config.betModes;
 export type GameType = keyof typeof config.paddingReels;
 
+export type Size = {
+	width: number;
+	height: number;
+};
+
 export const SYMBOL_STATES = [
 	'static',
 	'spin',
@@ -20,4 +25,12 @@ export type SymbolState = CascadingReelSymbolState | (typeof SYMBOL_STATES)[numb
 export type Position = {
 	reel: number;
 	row: number;
+};
+
+export type RectangleSymbolInfo = {
+	type: 'rec';
+	name: string;
+	color: number;
+	framed?: boolean;
+	size: Size;
 };

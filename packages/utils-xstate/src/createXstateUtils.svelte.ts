@@ -6,6 +6,7 @@ import {
 	STATE_BET,
 	STATE_AUTOBET,
 	STATE_RESUME_BET,
+	STATE_REPLAY,
 } from './constants';
 
 export const createXstate = () => {

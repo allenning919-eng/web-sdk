@@ -3,3 +3,4 @@ export * from './src/createPrimaryMachines';
 export * from './src/createIntermediateMachines';
 export * from './src/createXstateUtils.svelte';
 export * from './src/context';
+export * from './src/types';

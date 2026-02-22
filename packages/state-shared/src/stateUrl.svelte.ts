@@ -37,13 +37,16 @@ const game = () => getUrlSearchParam('game') || '';
 const version = () => getUrlSearchParam('version') || '';
 const mode = () => getUrlSearchParam('mode') || '';
 const event = () => getUrlSearchParam('event') || '';
-
+const wageredBetAmount = () => Number(getUrlSearchParam('amount')) || 0;
+const currency = () => getUrlSearchParam('currency') || '';
 export const stateUrlDerived = {
 	// states for play
 	lang,
 	sessionID,
 	rgsUrl,
 	social,
+//fun play 
+//social casino 
 	// states for replay
 	replay,
 	amount,
@@ -51,4 +54,6 @@ export const stateUrlDerived = {
 	mode,
 	version,
 	event,
+	wageredBetAmount,
+	currency	
 };

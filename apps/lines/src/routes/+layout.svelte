@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { type Snippet } from 'svelte';
+
 	import { GlobalStyle } from 'components-ui-html';
 	import { Authenticate, LoaderStakeEngine, LoaderExample, LoadI18n } from 'components-shared';
-	import Game from '../components/Game.svelte';
 	import { setContext } from '../game/context';
+	import { Replay } from 'components-shared';
 
 	import messagesMap from '../i18n/messagesMap';
-
+	import Game from '../components/Game.svelte';
 	type Props = { children: Snippet };
 
 	const props: Props = $props();
@@ -20,11 +21,13 @@
 </script>
 
 <GlobalStyle>
-	<Authenticate>
-		<LoadI18n {messagesMap}>
-			<Game />
-		</LoadI18n>
-	</Authenticate>
+	<Replay>
+		<Authenticate>
+			<LoadI18n {messagesMap}>
+				<Game />
+			</LoadI18n>
+		</Authenticate>
+	</Replay>
 </GlobalStyle>
 
 <LoaderStakeEngine src={loaderUrlStakeEngine} oncomplete={() => (showYourLoader = true)} />

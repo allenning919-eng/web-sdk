@@ -34,6 +34,7 @@
 		bet: () => gameActor.send({ type: 'BET' }),
 		autoBet: () => gameActor.send({ type: 'AUTO_BET' }),
 		resumeBet: () => gameActor.send({ type: 'RESUME_BET' }),
+		replay: () => gameActor.send({ type: 'REPLAY' }),
 	});
 </script>
 

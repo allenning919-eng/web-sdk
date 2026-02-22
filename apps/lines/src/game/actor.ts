@@ -1,13 +1,15 @@
 import _ from 'lodash';
 
+import type { Bet } from './typesBookEvent';
+
 import { stateBet } from 'state-shared';
 import { checkIsMultipleRevealEvents } from 'utils-book';
 import { createPrimaryMachines, createIntermediateMachines, createGameActor } from 'utils-xstate';
 
-import type { Bet } from './typesBookEvent';
 import { stateXstateDerived } from './stateXstate';
 import { playBet, convertTorResumableBet } from './utils';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
+
 import config from './config';
 
 const primaryMachines = createPrimaryMachines<Bet>({

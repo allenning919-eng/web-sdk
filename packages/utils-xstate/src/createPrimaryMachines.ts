@@ -2,9 +2,10 @@ import { fromPromise } from 'xstate';
 
 import { API_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 import { stateBet, stateUrlDerived, stateModal } from 'state-shared';
-import { requestBet, requestEndRound } from 'rgs-requests';
+import { requestBet, requestEndRound, requestReplay } from 'rgs-requests';
 
 import type { BaseBet } from './types';
+import { on } from 'svelte/events';
 
 const handleRequestBet = async ({ onError }: { onError: () => void }) => {
 	try {
@@ -40,7 +41,7 @@ const handleRequestBet = async ({ onError }: { onError: () => void }) => {
 };
 
 const handleRequestEndRound = async () => {
-	if(stateUrlDerived.replay()) return;
+	if (stateUrlDerived.replay()) return;
 
 	try {
 		const data = await requestEndRound({
@@ -67,6 +68,36 @@ const handleRequestEndRound = async () => {
 
 const handleUpdateBalance = ({ balanceAmountFromApi }: { balanceAmountFromApi: number }) => {
 	stateBet.balanceAmount = balanceAmountFromApi / API_AMOUNT_MULTIPLIER;
+};
+
+const handleRequestReplay = async ({ onError }: { onError: () => void }) => {
+	try {
+		const data = await requestReplay({
+			rgsUrl: stateUrlDerived.rgsUrl(),
+			replay: stateUrlDerived.sessionID(),
+		});
+
+		if (data?.error) {
+			throw data;
+		}
+
+		if (data?.round?.state && data?.round?.state?.length > 0) {
+			stateBet.wageredBetAmount = stateBet.betAmount;
+
+			return data;
+		} else {
+			throw {
+				error: 'Empty state in data.round',
+				message: JSON.stringify({ data }),
+			};
+		}
+	} catch (error) {
+		onError();
+		stateBet.autoSpinsCounter = 0;
+		stateModal.modal = { name: 'error', error };
+		console.error(error);
+		throw error;
+	}
 };
 
 type Options<TBet extends BaseBet> = {
@@ -195,12 +226,22 @@ function createPrimaryMachines<TBet extends BaseBet>(options: Options<TBet>) {
 			}
 		},
 	);
-
+	//replay game
+	const replayGame = fromPromise(async () => {
+		await onNewGameStart();
+		const data = await handleRequestReplay({ onError: onNewGameError });
+		if (data) {
+			const bet = data as TBet;
+			return { bet };
+		}
+		return { bet: null };
+	});
 	return {
 		newGame,
 		playGame,
 		endGame,
 		resumeGame,
+		replayGame,
 	};
 }
 
